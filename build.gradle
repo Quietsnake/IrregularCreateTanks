@@ -27,7 +27,10 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    // Create, Ponder, Flywheel
+    maven { url = "https://maven.createmod.net" }
+    // Registrate
+    maven { url = "https://maven.ithundxr.dev/snapshots" }
 }
 
 base {
@@ -116,12 +119,15 @@ configurations {
 }
 
 dependencies {
-    // Example optional mod dependency with JEI
-    // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
-    // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
-    // compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei_version}"
-    // We add the full version to localRuntime, not runtimeOnly, so that we do not publish a dependency on it
-    // localRuntime "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"
+    // Create is a required dependency at runtime but is not bundled in this mod's jar.
+    // The "slim" artifact contains the API classes needed at compile time.
+    compileOnly("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") {
+        transitive = false
+    }
+    // Registrate and Ponder are referenced by Create's API classes but excluded from the slim jar.
+    // Both ship inside Create's runtime jar, so compileOnly is enough here.
+    compileOnly("com.tterrag.registrate:Registrate:${registrate_version}")
+    compileOnly("net.createmod.ponder:ponder-neoforge:${ponder_version}")
 
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
