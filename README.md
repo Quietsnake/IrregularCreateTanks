@@ -1,5 +1,7 @@
 # Irregular Tanks
 
+![Irregular Tanks logo](logo.svg)
+
 **Connect face-adjacent Create fluid tanks across irregular shapes.**
 
 Irregular Tanks is a [Create](https://modrinth.com/mod/create)-compatibility addon for Minecraft 1.21.1 (NeoForge). It lets any cluster of Create fluid tanks — no matter how oddly shaped — behave as **one single fluid storage**, so you can build L-shapes, T-shapes, staircases, or sprawling multi-controller structures without fighting the vanilla tank rules.
